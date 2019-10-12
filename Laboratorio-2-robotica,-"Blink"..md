@@ -40,16 +40,27 @@ CASO 1. PARPADEO DEL LED VARIANDO LOS TIEMPOS DE APAGADO Y ENCENDIDO
 para este caso, solo variamos el tiempo de apagado y encendido, el cual se aplica directamente en el comando "delay".
 
  void setup() 
+
 {
+
  pinMode(13, OUTPUT); > Pin 13 como una salida
+
 }
+
 void loop() 
+
 {
+
  digitalWrite(13, HIGH); > Enciende el led a un voltaje HIGH, valor=255
+
  delay(1000); > Tiempo en milisegundos = 1 seg
+
  digitalWrite(13, LOW); > Apaga el led a un voltaje LOW, valor=0
+
  delay(5000); > Tiempo en milisegundos = 5 segundos
+
 }
+
 
 
 CASO 2. PARPADEO DEL LED VARIANDO LA INTENSIDAD
@@ -58,57 +69,104 @@ en este caso se requiere manejar el uso de ciclos, entendiendo que se requiere a
 int i; > Declarar variable entera i
 void setup() 
 { 
- pinMode(13, OUTPUT); > Configura el pin 13 como una salida
+ 
+pinMode(13, OUTPUT); > Configura el pin 13 como una salida
+
 }
+
 void loop() 
+
 {
+
  for(i=1;i<255;i++)
+
  {
+
   digitalWrite(13, i); > Enciende el led a un voltaje i=1 y aumenta hasta 255
+
   delay(5); > Tiempo en milisegundos entre cada iteracion
+
  }
+
  delay(1000); > Tiempo en milisegundos = 1 segundo
+
  digitalWrite(13, LOW); > Apaga el led a un voltaje LOW, valor=0
+
  for(i=255;i>0;i--)
+
  {
+
   digitalWrite(13, LOW); > Disminuye intensidad desde i=255 hasta i=0
+
   delay(5); > Tiempo en milisegundos entre cada iteracion
+
  }
+
  delay(5000); > Tiempo en milisegundos = 5 segundos
+
 }
+
 
 
 CASO 3. VARIACION EN EL TIEMPO DE ENCENDIDO Y APAGADO, VARIANDO A SU VEZ LA INTENSIDAD DEL LED
 Para este caso se requiere un potenciometro y aplicar ciclos, de manera que podamos variar la intencidad de corriente que circula por el led, a la vez de ir acelerando el parpadeo.
 
 int i; > Declarar variable entera i
+
 int pushButton = 2; > Declarar variable entera pushButton
+
 void setup() 
+
 {
+
  pinMode(13, OUTPUT); > Configura el pin 13 como una salida
+
  Serial.begin(9600); > Inicia comunicacion a 9600 bits por segundo
+
  pinMode(pushButton, INPUT); > Configura el pin pushButton como una entrada
+
 }
+
  void loop() 
+
 {
+
  for(i=1;i<255;i++)
+
  {
+
   digitalWrite(13, i); > Enciende el led a un voltaje i=1 y aumenta hasta 255
+
   int buttonState = digitalRead(pushButton); > Lee el pin de entrada
+
   Serial.println(buttonState); > Muestra la lectura en el monitor serie
+
   delay(5); > Tiempo en milisegundos entre cada iteracion
+
  }
+
  delay(1000); > Tiempo en milisegundos = 1 segundo
+
  digitalWrite(13, LOW); > Apaga el led a un voltaje LOW, valor=0
+
  for(i=255;i>0;i--)
+
  {
+
   digitalWrite(13, LOW); > Disminuye intensidad desde i=255 hasta i=0
+
   int buttonState = digitalRead(pushButton); > Lee el pin de entrada
+
   Serial.println(buttonState); > Muestra la lectura en el monitor serie
+
   delay(5); > Tiempo en milisegundos entre cada iteracion
+
  }
+
  delay(5000); > Tiempo en milisegundos = 5 segundos
+
 }
+
 
 # 3. Circuito eléctrico.
 https://drive.google.com/file/d/1zuWXjjdBedr4-y2Wm7y7D-5k2CMJ4kDY/view?usp=sharing
