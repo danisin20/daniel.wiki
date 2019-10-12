@@ -38,6 +38,7 @@ A continuacion serán presentados los distintos programas utilizados para genera
 
 CASO 1. PARPADEO DEL LED VARIANDO LOS TIEMPOS DE APAGADO Y ENCENDIDO
 para este caso, solo variamos el tiempo de apagado y encendido, el cual se aplica directamente en el comando "delay".
+https://github.com/danisin20/daniel/blob/master/caso1
 
  void setup() 
 
@@ -65,9 +66,12 @@ void loop()
 
 CASO 2. PARPADEO DEL LED VARIANDO LA INTENSIDAD
 en este caso se requiere manejar el uso de ciclos, entendiendo que se requiere aumentar la intensidad del led después de finalizado un ciclo (encendido y apagado).
+https://github.com/danisin20/daniel/blob/master/caso2
 
 int i; > Declarar variable entera i
+
 void setup() 
+
 { 
  
 pinMode(13, OUTPUT); > Configura el pin 13 como una salida
@@ -110,6 +114,7 @@ void loop()
 
 CASO 3. VARIACION EN EL TIEMPO DE ENCENDIDO Y APAGADO, VARIANDO A SU VEZ LA INTENSIDAD DEL LED
 Para este caso se requiere un potenciometro y aplicar ciclos, de manera que podamos variar la intencidad de corriente que circula por el led, a la vez de ir acelerando el parpadeo.
+https://github.com/danisin20/daniel/blob/master/caso3
 
 int i; > Declarar variable entera i
 
